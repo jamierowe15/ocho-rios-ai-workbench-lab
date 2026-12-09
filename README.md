@@ -1,3 +1,23 @@
+<!-- polish:hero:start -->
+<p align="center"><img src=".github/assets/banner.svg" alt="Ocho Rios AI Workbench" width="100%"></p>
+<p align="center">
+  <a href="https://github.com/jamierowe15/ocho-rios-ai-workbench-lab/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jamierowe15/ocho-rios-ai-workbench-lab/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Top language" src="https://img.shields.io/github/languages/top/jamierowe15/ocho-rios-ai-workbench-lab?style=flat-square">
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/jamierowe15/ocho-rios-ai-workbench-lab?style=flat-square">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+</p>
+<p align="center"><b>AI agent, policy copilot and clause review for Procurement, HR and Legal - FastAPI, React, Angular, RAG, evals, guardrails, Azure OpenAI switch</b></p>
+<p align="center"><code>Python</code> · <code>FastAPI</code> · <code>pytest</code> · <code>Node.js</code> · <code>React</code> · <code>Angular</code> · <code>TypeScript</code> · <code>GitHub Actions</code></p>
+
+**Highlights**
+
+- Purchase-request triage agent with a full tool trace
+- Policy copilot that answers only from documents, with citations and PII redaction
+- Contract clause extraction with risk ratings
+- 21-check lab checklist, prompt evals with a 90% quality gate, incident drill and CI
+<!-- polish:hero:end -->
+
+
 # Ocho Rios AI Workbench
 
 AI-powered tools for three enterprise back-office teams, built as one full-stack platform:
