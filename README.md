@@ -1,0 +1,91 @@
+# Ocho Rios AI Workbench
+
+AI-powered tools for three enterprise back-office teams, built as one full-stack platform:
+
+| Team | Feature | Tech |
+|---|---|---|
+| **Procurement** | Purchase-request triage **agent**: plans, calls vendor / sanctions / spend-policy / risk tools, routes to the right approver | React, FastAPI, agent orchestration |
+| **HR** | Policy **copilot** that answers only from policy documents, with citations and PII redaction | React, retrieval-augmented generation |
+| **HR** | Onboarding **intelligent workflow**: state machine, auto-generated tasks, audit trail | FastAPI |
+| **Legal** | Contract **clause review**: structured extraction of 7 clause types with risk ratings | Angular, LLM structured output |
+
+Runs fully offline with a deterministic mock model, or against **Azure OpenAI** by setting three environment variables.
+
+## Quick start (Windows)
+
+1. Install **Python 3.10+** (tick "Add to PATH") and **Node.js 20+**. Git and GitHub CLI are optional.
+2. Double-click **`RUN_LAB.bat`**.
+
+It creates a virtual environment, installs packages, runs every check below, writes
+`reports/CHECKLIST.md`, then offers to open the apps at http://127.0.0.1:8000.
+
+| URL | What |
+|---|---|
+| `/app/` | React: Procurement agent + HR copilot |
+| `/legal/` | Angular: contract clause review |
+| `/docs` | Interactive API docs (OpenAPI) |
+| `/api/metrics` | Request counts, model calls, latency, estimated cost |
+
+## What the lab proves
+
+`scripts/checklist.py` runs each step and records PASS / FAIL with evidence:
+
+| ID | Capability |
+|---|---|
+| C01 | Automated unit + API tests (pytest) |
+| C02 | Secure-coding scan (Bandit) |
+| C03 | Prompt evals with a 90% quality gate |
+| C04 | Python REST API with OpenAPI docs |
+| C05 | Versioned prompt library with owners and changelogs |
+| C06 | AI agent orchestration with a full tool trace |
+| C07 | Business controls enforced in code, even when the model is down |
+| C08 | Copilot with retrieval and citations |
+| C09 | Guardrails: prompt-injection blocking, PII redaction |
+| C10 | Intelligent workflow with audit trail |
+| C11 | Structured AI extraction with risk ratings |
+| C12 | Azure OpenAI provider switch by configuration |
+| C13 | Input validation |
+| C14 | Observability: request IDs, health, metrics, cost estimate |
+| C15 | Incident drill: simulated outage, impact assessment, postmortem |
+| C16 | React unit test + production build |
+| C17 | Angular production build |
+| C18 | CI pipeline (tests, security, evals, drill, npm audit, builds) |
+| C19 | User stories with acceptance criteria and Definitions of Ready/Done |
+| C20 | Architecture document + decision records |
+| C21 | As-built record, runbook, review checklist, risk register, estimates, knowledge transfer, security notes |
+
+## Use Azure OpenAI instead of the mock model
+
+```bat
+set AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
+set AZURE_OPENAI_API_KEY=<key>
+set AZURE_OPENAI_DEPLOYMENT=<deployment-name>
+RUN_LAB.bat
+```
+
+`/health` then reports `"provider": "azure-openai"`. Re-run `python backend/evals/run_evals.py` to score the real model.
+
+## Project layout
+
+```
+backend/app/            FastAPI app, agents, RAG, guardrails, workflow, prompt library, LLM providers
+backend/tests/          unit + API tests
+backend/evals/          prompt evaluation cases and harness
+frontend-react/         Procurement + HR UI
+frontend-angular/       Legal clause review UI
+scripts/                checklist runner, incident drill
+docs/                   architecture, ADRs, user stories, runbook, risk register, estimates, as-built
+.github/                CI workflow, issue templates
+```
+
+## Open work
+
+**US-07:** Legal clause review has no fallback when the model provider is down (found by incident drill
+INC-0001). See `docs/user-stories.md` and `docs/incidents/`.
+
+## Design principles
+
+- The model plans and explains; deterministic code makes control decisions.
+- Every AI feature has a defined fallback.
+- Prompts are versioned, reviewed and tested like code.
+- Personal data is removed before any model call.

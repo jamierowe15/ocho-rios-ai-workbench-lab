@@ -1,0 +1,7 @@
+[
+  {"name": "Blue Harbour Cloud", "risk_tier": "low", "contract_on_file": true, "category": "saas", "onboarding_status": "active"},
+  {"name": "Dunn River Staffing", "risk_tier": "medium", "contract_on_file": true, "category": "services", "onboarding_status": "active"},
+  {"name": "Kingston Data Labs", "risk_tier": "high", "contract_on_file": false, "category": "data", "onboarding_status": "pending"},
+  {"name": "Portland Office Supply", "risk_tier": "low", "contract_on_file": true, "category": "goods", "onboarding_status": "active"},
+  {"name": "Negril Legal Research", "risk_tier": "medium", "contract_on_file": false, "category": "saas", "onboarding_status": "pending"}
+]

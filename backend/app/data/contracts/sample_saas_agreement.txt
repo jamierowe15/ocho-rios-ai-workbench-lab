@@ -1,0 +1,9 @@
+MASTER SUBSCRIPTION AGREEMENT between the Customer and Kingston Data Labs (the Provider).
+1. Term. This Agreement will automatically renew for successive one-year terms unless either party gives notice of non-renewal.
+2. Fees. Fees are payable annually in advance.
+3. Limitation of Liability. The Provider's total liability under this Agreement shall not exceed the fees paid in the three months preceding the claim.
+4. Indemnification. The Customer shall indemnify the Provider against all third-party claims arising from the Customer's data.
+5. Termination. Either party may terminate this Agreement for convenience on 90 days written notice.
+6. Data. Customer data may be stored and processed outside Canada in Provider data centres.
+7. Confidentiality. Each party shall keep the other party's confidential information secret for five years.
+8. Governing Law. This Agreement is governed by the laws of the Province of Ontario.
