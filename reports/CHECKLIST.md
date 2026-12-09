@@ -1,10 +1,10 @@
 # Lab checklist
 
-Run: 2026-12-09 13:21  |  PASS 21  FAIL 0  SKIP 0
+Run: 2026-12-09 18:54  |  PASS 21  FAIL 0  SKIP 0
 
 | ID | Capability | Result | Evidence |
 |---|---|---|---|
-| C01 | Automated unit + API tests pass | PASS | 16 passed, 1 warning in 1.92s |
+| C01 | Automated unit + API tests pass | PASS | 16 passed, 1 warning in 0.77s |
 | C02 | Secure-coding scan (Bandit) has no medium/high findings | PASS | clean |
 | C03 | Prompt evals meet the 90% quality gate | PASS | Score: 15/15 = 100% (threshold 90%) |
 | C04 | Python REST API (FastAPI) with OpenAPI docs | PASS | 8 endpoints, /docs available |

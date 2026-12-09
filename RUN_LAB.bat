@@ -44,7 +44,6 @@ where git >nul 2>&1 && if not exist ".git" (
   git add -A >nul 2>&1
   git commit -q -m "Initial build of Ocho Rios AI Workbench" >nul 2>&1 && echo  Created local git repository with first commit.
 )
-echo  To publish to GitHub later, run scripts\publish_to_github.bat
 echo.
 
 rem ---- 6. Launch the apps ----

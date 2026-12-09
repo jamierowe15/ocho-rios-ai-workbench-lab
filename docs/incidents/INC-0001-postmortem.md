@@ -1,6 +1,6 @@
 # INC-0001 Postmortem: AI model provider outage (drill)
 
-**Date (UTC):** 2026-12-09 18:20
+**Date (UTC):** 2026-12-09 23:54
 **Severity:** SEV-2
 **Status:** Resolved (drill)
 **Detection:** /health and /api/metrics show llm.failures rising
