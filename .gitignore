@@ -7,3 +7,13 @@ dist/
 .angular/
 reports/*.json
 reports/*.log
+
+# Keep secrets and build output out of Git
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+.DS_Store
+Thumbs.db
