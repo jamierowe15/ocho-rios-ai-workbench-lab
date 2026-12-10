@@ -32,6 +32,11 @@ AI-powered tools for three enterprise back-office teams, built as one full-stack
 
 Runs fully offline with a deterministic mock model, or against **Azure OpenAI** by setting three environment variables.
 
+<!-- polish:demo:start -->
+<p align="center"><img src=".github/assets/terminal.svg" alt="Lab run: every check passing" width="85%"></p>
+<p align="center"><sub>Real results from <a href="reports/CHECKLIST.md"><code>reports/CHECKLIST.md</code></a></sub></p>
+<!-- polish:demo:end -->
+
 <!-- polish:toc:start -->
 ## 📑 Contents
 
@@ -41,6 +46,7 @@ Runs fully offline with a deterministic mock model, or against **Azure OpenAI** 
 - [Project layout](#-project-layout)
 - [Open work](#-open-work)
 - [Design principles](#-design-principles)
+- [Architecture diagram](#-architecture-diagram)
 - [Roadmap](#-roadmap)
 - [License](#-license)
 <!-- polish:toc:end -->
@@ -123,6 +129,31 @@ INC-0001). See `docs/user-stories.md` and `docs/incidents/`.
 - Every AI feature has a defined fallback.
 - Prompts are versioned, reviewed and tested like code.
 - Personal data is removed before any model call.
+
+<!-- polish:diagram -->
+## 🏗️ Architecture diagram
+
+```mermaid
+flowchart LR
+  U["User"] --> R["React app /app/"]
+  U --> A["Angular app /legal/"]
+  R --> API["FastAPI backend"]
+  A --> API
+  API --> G["Guardrails: injection screen + PII redaction"]
+  G --> AG["Procurement triage agent"]
+  G --> CP["HR policy copilot"]
+  G --> CL["Contract clause extraction"]
+  API --> WF["Onboarding workflow + audit trail"]
+  AG --> T[("Tools: vendor lookup, sanctions, spend policy, risk score")]
+  CP --> D[("Policy documents: retrieval + citations")]
+  AG --> PL["Versioned prompt library"]
+  CP --> PL
+  CL --> PL
+  PL --> M{"Model provider"}
+  M -->|default| MOCK["Deterministic mock model"]
+  M -->|3 env vars| AZ["Azure OpenAI"]
+  API --> OBS["Request IDs, metrics, cost estimate"]
+```
 
 <!-- polish:roadmap -->
 ## 🗺️ Roadmap
