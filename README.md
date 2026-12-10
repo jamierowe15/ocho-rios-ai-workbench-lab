@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <!-- polish:hero:start -->
 <p align="center"><img src=".github/assets/banner.svg" alt="Ocho Rios AI Workbench" width="100%"></p>
 <p align="center">
@@ -30,7 +32,20 @@ AI-powered tools for three enterprise back-office teams, built as one full-stack
 
 Runs fully offline with a deterministic mock model, or against **Azure OpenAI** by setting three environment variables.
 
-## Quick start (Windows)
+<!-- polish:toc:start -->
+## 📑 Contents
+
+- [Quick start (Windows)](#-quick-start-windows)
+- [What the lab proves](#-what-the-lab-proves)
+- [Use Azure OpenAI instead of the mock model](#-use-azure-openai-instead-of-the-mock-model)
+- [Project layout](#-project-layout)
+- [Open work](#-open-work)
+- [Design principles](#-design-principles)
+- [Roadmap](#-roadmap)
+- [License](#-license)
+<!-- polish:toc:end -->
+
+## 🚀 Quick start (Windows)
 
 1. Install **Python 3.10+** (tick "Add to PATH") and **Node.js 20+**. Git and GitHub CLI are optional.
 2. Double-click **`RUN_LAB.bat`**.
@@ -45,7 +60,7 @@ It creates a virtual environment, installs packages, runs every check below, wri
 | `/docs` | Interactive API docs (OpenAPI) |
 | `/api/metrics` | Request counts, model calls, latency, estimated cost |
 
-## What the lab proves
+## ✨ What the lab proves
 
 `scripts/checklist.py` runs each step and records PASS / FAIL with evidence:
 
@@ -73,7 +88,7 @@ It creates a virtual environment, installs packages, runs every check below, wri
 | C20 | Architecture document + decision records |
 | C21 | As-built record, runbook, review checklist, risk register, estimates, knowledge transfer, security notes |
 
-## Use Azure OpenAI instead of the mock model
+## ☁️ Use Azure OpenAI instead of the mock model
 
 ```bat
 set AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com
@@ -84,7 +99,7 @@ RUN_LAB.bat
 
 `/health` then reports `"provider": "azure-openai"`. Re-run `python backend/evals/run_evals.py` to score the real model.
 
-## Project layout
+## 📁 Project layout
 
 ```
 backend/app/            FastAPI app, agents, RAG, guardrails, workflow, prompt library, LLM providers
@@ -97,14 +112,31 @@ docs/                   architecture, ADRs, user stories, runbook, risk register
 .github/                CI workflow, issue templates
 ```
 
-## Open work
+## 🔹 Open work
 
 **US-07:** Legal clause review has no fallback when the model provider is down (found by incident drill
 INC-0001). See `docs/user-stories.md` and `docs/incidents/`.
 
-## Design principles
+## 🏗️ Design principles
 
 - The model plans and explains; deterministic code makes control decisions.
 - Every AI feature has a defined fallback.
 - Prompts are versioned, reviewed and tested like code.
 - Personal data is removed before any model call.
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] Live Azure OpenAI deployment behind a feature flag
+- [ ] Larger eval set with regression tracking
+- [ ] Human review queue for low-confidence answers
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jamie Rowe
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
