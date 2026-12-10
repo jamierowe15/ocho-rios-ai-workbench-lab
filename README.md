@@ -17,7 +17,6 @@
 - 21-check lab checklist, prompt evals with a 90% quality gate, incident drill and CI
 <!-- polish:hero:end -->
 
-
 # Ocho Rios AI Workbench
 
 AI-powered tools for three enterprise back-office teams, built as one full-stack platform:
