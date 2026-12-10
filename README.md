@@ -118,7 +118,7 @@ docs/                   architecture, ADRs, user stories, runbook, risk register
 .github/                CI workflow, issue templates
 ```
 
-## 🔹 Open work
+## 📝 Open work
 
 **US-07:** Legal clause review has no fallback when the model provider is down (found by incident drill
 INC-0001). See `docs/user-stories.md` and `docs/incidents/`.
